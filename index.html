@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Normal Kidney & Ureters — Complete Radiology Quiz (Slides 1–13)</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -14,14 +14,14 @@
         body {
             font-family: 'Inter', 'Cairo', sans-serif;
             background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);
-            min-height: 100vh;
+            min-height: 100dvh;
         }
         .option-btn {
-            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .option-btn:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px -4px rgba(14, 165, 233, 0.18);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px -4px rgba(14, 165, 233, 0.18);
         }
         .option-btn:active:not(:disabled) {
             transform: translateY(0);
@@ -44,15 +44,15 @@
 </head>
 <body class="text-slate-800 antialiased bg-gradient-to-br from-sky-50 via-slate-50 to-sky-100 h-[100dvh] w-full overflow-hidden flex flex-col">
 
-    <!-- 1. Top Status Bar (Very compact, fixed top) -->
+    <!-- 1. Top Status Bar -->
     <header id="sticky-top-bar" class="shrink-0 w-full bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm z-50">
-        <div class="w-full max-w-4xl mx-auto px-3 py-1.5 sm:px-5 sm:py-2">
+        <div class="w-full max-w-4xl mx-auto px-2.5 py-1.5 sm:px-5 sm:py-2">
             <div class="flex items-center justify-between gap-2 mb-1">
-                <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-                    <span id="question-counter" class="text-[11px] sm:text-xs font-extrabold text-slate-800 bg-slate-50 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md border border-slate-200">
-                        Question 1 / 42
+                <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                    <span id="question-counter" class="text-[11px] sm:text-xs font-extrabold text-slate-800 bg-slate-50 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md border border-slate-200 shrink-0">
+                        Q 1 / 42
                     </span>
-                    <span id="question-tag" class="text-[11px] sm:text-xs font-semibold text-sky-700 bg-sky-100 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md">
+                    <span id="question-tag" class="text-[10px] sm:text-xs font-semibold text-sky-700 bg-sky-100 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md truncate">
                         Slide 1
                     </span>
                 </div>
@@ -72,14 +72,14 @@
         </div>
     </header>
 
-    <!-- Main Quiz Workspace -->
-    <main id="quiz-screen" class="flex-1 min-h-0 w-full max-w-4xl mx-auto px-2.5 py-1.5 sm:px-5 sm:py-2 flex flex-col gap-1.5 sm:gap-2 overflow-hidden">
+    <!-- Main Quiz Workspace (Scrolls safely ONLY if a screen is extremely short) -->
+    <main id="quiz-screen" class="flex-1 min-h-0 w-full max-w-4xl mx-auto px-2 py-1.5 sm:px-5 sm:py-2 flex flex-col gap-1.5 sm:gap-2 overflow-y-auto overscroll-contain">
 
-        <!-- 2. Visual / Image Container (Shown dynamically based on slide) -->
-        <section id="media-section" class="flex-1 min-h-0 w-full bg-white rounded-xl sm:rounded-2xl shadow-sm border border-slate-200/80 p-1.5 sm:p-2 flex flex-col items-center justify-center overflow-hidden">
-            <div class="w-full flex items-center justify-between px-1 mb-0.5 shrink-0">
-                <span id="media-title" class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">Reference Diagram (1–11)</span>
-                <span id="diagram-active-badge" class="text-[10px] sm:text-xs font-bold text-sky-700 bg-sky-100 px-2 py-0.5 rounded-full">Image Title</span>
+        <!-- 2. Visual / Image Container -->
+        <section id="media-section" class="flex-1 min-h-[170px] max-h-[54vh] sm:max-h-[58vh] w-full bg-white rounded-xl sm:rounded-2xl shadow-sm border border-slate-200/80 p-1.5 sm:p-2 flex flex-col items-center justify-center overflow-hidden">
+            <div class="w-full flex items-center justify-between px-1 mb-0.5 shrink-0 gap-2">
+                <span id="media-title" class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 truncate">Reference Diagram (1–11)</span>
+                <span id="diagram-active-badge" class="text-[10px] sm:text-xs font-bold text-sky-700 bg-sky-100 px-2 py-0.5 rounded-full shrink-0">Image Title</span>
             </div>
 
             <!-- Slide 1 SVG Diagram -->
@@ -190,34 +190,34 @@
             </div>
         </section>
 
-        <!-- 3. Question & Options Block -->
-        <section id="question-section" class="shrink-0 w-full bg-white rounded-xl sm:rounded-2xl shadow-sm border border-slate-200/80 p-2.5 sm:p-3.5">
-            <h2 id="question-text" class="text-sm sm:text-base font-bold text-slate-900 leading-snug mb-2">
+        <!-- 3. Question & Options Block (Compact 2x2 grid on ALL screen sizes) -->
+        <section id="question-section" class="shrink-0 w-full bg-white rounded-xl sm:rounded-2xl shadow-sm border border-slate-200/80 p-2 sm:p-3.5">
+            <h2 id="question-text" class="text-[13px] sm:text-base font-bold text-slate-900 leading-snug mb-1.5 sm:mb-2">
                 What does this image show?
             </h2>
 
-            <!-- 2x2 Grid for Options -->
-            <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2.5">
+            <!-- 2x2 Grid for Options across ALL screen sizes (mobile, tablet, desktop) -->
+            <div id="options-container" class="grid grid-cols-2 gap-1.5 sm:gap-2.5">
                 <!-- Injected dynamically -->
             </div>
 
             <!-- Compact Feedback Banner -->
-            <div id="feedback-banner" class="hidden mt-2 p-1.5 sm:p-2 rounded-lg text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 text-center">
+            <div id="feedback-banner" class="hidden mt-1.5 sm:mt-2 p-1.5 sm:p-2 rounded-lg text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 text-center">
             </div>
         </section>
     </main>
 
-    <!-- 4. Bottom Navigation Bar -->
+    <!-- 4. Bottom Navigation Bar (Always visible & pinned) -->
     <footer id="bottom-nav" class="shrink-0 w-full bg-white border-t border-slate-200 shadow-[0_-2px_8px_rgba(0,0,0,0.03)] z-40">
-        <div class="w-full max-w-4xl mx-auto px-3 py-2 sm:px-5 sm:py-2.5 flex items-center justify-between gap-3">
-            <button id="prev-btn" type="button" class="flex items-center justify-center gap-1.5 px-4 py-1.5 sm:px-5 sm:py-2 rounded-xl font-bold text-xs sm:text-sm border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+        <div class="w-full max-w-4xl mx-auto px-3 py-1.5 sm:px-5 sm:py-2.5 flex items-center justify-between gap-3">
+            <button id="prev-btn" type="button" class="flex items-center justify-center gap-1.5 px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-xl font-bold text-xs sm:text-sm border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
                 </svg>
                 <span>Previous</span>
             </button>
 
-            <button id="next-btn" type="button" class="flex items-center justify-center gap-1.5 px-5 py-1.5 sm:px-6 sm:py-2 rounded-xl font-bold text-xs sm:text-sm bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition-colors">
+            <button id="next-btn" type="button" class="flex items-center justify-center gap-1.5 px-4 py-1.5 sm:px-6 sm:py-2 rounded-xl font-bold text-xs sm:text-sm bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition-colors">
                 <span id="next-btn-text">Next</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
@@ -265,23 +265,21 @@
 
     <script>
         /*
-         * IMAGE PATHS CONFIGURATION (تقدر تغير مسارات الصور هنا بسهولة)
-         * ضع صورك داخل مجلد اسمه images بنفس المجلد الموجود فيه ملف HTML
+         * IMAGE PATHS CONFIGURATION
          */
         const SLIDE_IMAGES = {
-            slide4:  "images/slide4_normal_kidney_numbered.jpg", // الصورة المرقمة من 1 إلى 6
-            slide6:  "images/slide6_amyloidosis.jpg",            // صورة Amyloidosis (يفضل قص الكتابة السفلية)
-            slide7:  "images/slide7_polycystic_kidney.jpg",      // صورة Polycystic kidney
-            slide9:  "images/slide9_hydronephrosis.jpg",         // صورة Hydronephrosis
-            slide10: "images/slide10_simple_cyst.jpg",           // صورة Simple renal cyst
-            slide11: "images/slide11_angiomyolipoma.jpg",        // صورة Renal angiomyolipoma
-            slide12: "images/slide12_solid_mass.jpg",            // صورة Solid renal mass
-            slide13: "images/slide13_complex_mass.jpg"           // صورة Complex non-homogeneous mass
+            slide4:  "images/slide4_normal_kidney_numbered.jpg",
+            slide6:  "images/slide6_amyloidosis.jpg",
+            slide7:  "images/slide7_polycystic_kidney.jpg",
+            slide9:  "images/slide9_hydronephrosis.jpg",
+            slide10: "images/slide10_simple_cyst.jpg",
+            slide11: "images/slide11_angiomyolipoma.jpg",
+            slide12: "images/slide12_solid_mass.jpg",
+            slide13: "images/slide13_complex_mass.jpg"
         };
 
-        // All 42 Questions (Slides 1 to 13)
         const quizData = [
-            // ================= SLIDE 1 (Interactive SVG Diagram) =================
+            // SLIDE 1
             { mediaType: "svg", mediaTitle: "Slide 1 — Reference Diagram (1–11)", tag: "Slide 1 • Image Title", labelNum: null, question: "What does this image show?", options: ["Normal liver and gallbladder", "Normal kidney and ureters", "Urinary bladder anatomy", "Normal spleen and pancreas"], correct: 1 },
             { mediaType: "svg", mediaTitle: "Slide 1 — Reference Diagram (1–11)", tag: "Slide 1 • Label 1", labelNum: 1, question: "What is the name of the structure labeled 1?", options: ["Capsule", "Cortex", "Major calyces", "Ureter"], correct: 1 },
             { mediaType: "svg", mediaTitle: "Slide 1 — Reference Diagram (1–11)", tag: "Slide 1 • Label 2", labelNum: 2, question: "What is the name of the structure labeled 2?", options: ["Medulla (pyramids)", "Medulla (papilla)", "Minor calyces", "Renal artery"], correct: 0 },
@@ -295,20 +293,20 @@
             { mediaType: "svg", mediaTitle: "Slide 1 — Reference Diagram (1–11)", tag: "Slide 1 • Label 10", labelNum: 10, question: "What is the name of the structure labeled 10 (red vessel)?", options: ["Renal vein", "Arterial-venous branches", "Renal artery", "Major calyces"], correct: 2 },
             { mediaType: "svg", mediaTitle: "Slide 1 — Reference Diagram (1–11)", tag: "Slide 1 • Label 11", labelNum: 11, question: "What is the name of the structure labeled 11?", options: ["Capsule", "Minor calyces", "Renal artery", "Ureter"], correct: 3 },
 
-            // ================= SLIDE 2 (Normal kidney and ureters — Text Only) =================
+            // SLIDE 2
             { mediaType: "none", tag: "Slide 2 • Measurements", question: "In adults, a difference in length between the two kidneys of more than what value is considered abnormal?", options: ["1 cm", "1.5 cm", "2 cm", "3 cm"], correct: 2 },
             { mediaType: "none", tag: "Slide 2 • Measurements", question: "What is the normal length of an adult kidney?", options: ["6–8 cm", "9–12 cm", "12–15 cm", "14–16 cm"], correct: 1 },
             { mediaType: "none", tag: "Slide 2 • Measurements", question: "What is the normal width of an adult kidney?", options: ["2–3 cm", "4–6 cm", "7–9 cm", "Up to 3.5 cm"], correct: 1 },
             { mediaType: "none", tag: "Slide 2 • Anatomy", question: "Normally, the renal sinus occupies about what fraction of the kidney?", options: ["One-quarter (1/4)", "One-third (1/3)", "One-half (1/2)", "Two-thirds (2/3)"], correct: 1 },
             { mediaType: "none", tag: "Slide 2 • Newborn", question: "What are the approximate normal kidney dimensions (length and width) in a newborn?", options: ["4 cm long and 2 cm wide", "6 cm long and 3 cm wide", "9 cm long and 4 cm wide", "2 cm long and 1 cm wide"], correct: 0 },
 
-            // ================= SLIDE 3 (Normal kidney ultrasound — Text Only) =================
+            // SLIDE 3
             { mediaType: "none", tag: "Slide 3 • Ultrasound", question: "How does the renal capsule typically appear on a renal ultrasound?", options: ["Dark anechoic ring", "Bright, smooth, echogenic line around the kidney", "Hypoechoic pyramid", "Poorly defined irregular border"], correct: 1 },
             { mediaType: "none", tag: "Slide 3 • Ultrasound", question: "On a normal renal ultrasound, which part of the kidney is the most echogenic?", options: ["Renal cortex", "Medullary pyramids", "Renal sinus", "Renal vein"], correct: 2 },
             { mediaType: "none", tag: "Slide 3 • Ultrasound", question: "How do the renal cortex and medullary pyramids normally appear on ultrasound?", options: ["Both are hypoechoic", "Both are very echogenic (bright)", "Cortex is anechoic, pyramids are hyperechoic", "Cortex is bright, pyramids are calcified"], correct: 0 },
             { mediaType: "none", tag: "Slide 3 • Ultrasound", question: "Where are the renal arteries and veins best seen during a renal ultrasound?", options: ["Within the renal capsule", "Inside the medullary pyramids", "At the hilum", "Along the outer cortex"], correct: 2 },
 
-            // ================= SLIDE 4 (Numbered Ultrasound Image 1–6) =================
+            // SLIDE 4
             { mediaType: "image", imageSrc: SLIDE_IMAGES.slide4, mediaTitle: "Slide 4 — Ultrasound Diagram (1–6)", tag: "Slide 4 • Diagnosis", question: "What is the diagnosis / what does this ultrasound image show?", options: ["Normal kidney ultrasound", "Hydronephrosis", "Polycystic kidney", "Simple renal cyst"], correct: 0 },
             { mediaType: "image", imageSrc: SLIDE_IMAGES.slide4, mediaTitle: "Slide 4 — Ultrasound Diagram (1–6)", tag: "Slide 4 • Label 1", question: "What structure is labeled number 1?", options: ["Renal Sinus", "Medullary Pyramids", "Renal Cortex", "Minor Calyces"], correct: 1 },
             { mediaType: "image", imageSrc: SLIDE_IMAGES.slide4, mediaTitle: "Slide 4 — Ultrasound Diagram (1–6)", tag: "Slide 4 • Label 2", question: "What structure is labeled number 2?", options: ["Renal Pelvis", "Renal Cortex", "Renal Sinus", "Major Calyces"], correct: 2 },
@@ -317,39 +315,39 @@
             { mediaType: "image", imageSrc: SLIDE_IMAGES.slide4, mediaTitle: "Slide 4 — Ultrasound Diagram (1–6)", tag: "Slide 4 • Label 5", question: "What structure is labeled number 5?", options: ["Minor Calyces", "Major Calyces", "Medullary Pyramids", "Renal Cortex"], correct: 1 },
             { mediaType: "image", imageSrc: SLIDE_IMAGES.slide4, mediaTitle: "Slide 4 — Ultrasound Diagram (1–6)", tag: "Slide 4 • Label 6", question: "What structure is labeled number 6?", options: ["Renal Pelvis", "Renal Sinus", "Major Calyces", "Renal Cortex"], correct: 0 },
 
-            // ================= SLIDE 5 (Absent kidney at normal site — Text Only) =================
+            // SLIDE 5
             { mediaType: "none", tag: "Slide 5 • Pathology", question: "Which of the following is NOT a cause of an absent kidney at its normal site?", options: ["Congenital agenesis", "Surgical removal", "Ectopic kidney", "Hydronephrosis"], correct: 3 },
             { mediaType: "none", tag: "Slide 5 • Pathology", question: "If one kidney has been surgically removed or is absent due to agenesis, what typically happens to the other kidney?", options: ["It becomes small and atrophied", "It remains unchanged in size", "It will be enlarged in size", "It becomes ectopic"], correct: 2 },
             { mediaType: "none", tag: "Slide 5 • Pathology", question: "When a kidney is absent at its normal anatomical site but is located elsewhere in the body, this is known as:", options: ["Congenital agenesis", "Ectopic kidney", "Compensatory hypertrophy", "Renal cyst"], correct: 1 },
 
-            // ================= SLIDE 6 (Bilateral enlargement / Amyloidosis — Image) =================
+            // SLIDE 6
             { mediaType: "image", imageSrc: SLIDE_IMAGES.slide6, mediaTitle: "Slide 6 — Sagittal Ultrasound", tag: "Slide 6 • Diagnosis", question: "What is the diagnosis / what does this sagittal ultrasound image show?", options: ["Amyloidosis", "Simple renal cyst", "Hydronephrosis", "Ectopic kidney"], correct: 0 },
             { mediaType: "image", imageSrc: SLIDE_IMAGES.slide6, mediaTitle: "Slide 6 — Sagittal Ultrasound", tag: "Slide 6 • Pathology", question: "Which of the following causes bilateral kidney enlargement with increased homogeneous echogenicity?", options: ["Glomerulonephritis and Amyloidosis", "Lymphoma and Metastases", "Polycystic kidneys and Hydronephrosis", "Simple cysts and Renal angiomyolipoma"], correct: 0 },
             { mediaType: "image", imageSrc: SLIDE_IMAGES.slide6, mediaTitle: "Slide 6 — Sagittal Ultrasound", tag: "Slide 6 • Ultrasound", question: "On ultrasound, the enlarged kidney shown in this case (Amyloidosis) demonstrates what characteristic appearance?", options: ["Diffuse increased echogenicity of the cortex", "Anechoic fluid-filled cavity", "Multiple non-homogeneous masses", "Complete absence of the renal sinus"], correct: 0 },
 
-            // ================= SLIDE 7 (Non-homogeneous enlargement / Polycystic — Image) =================
+            // SLIDE 7
             { mediaType: "image", imageSrc: SLIDE_IMAGES.slide7, mediaTitle: "Slide 7 — Ultrasound Image", tag: "Slide 7 • Pathology", question: "Which of the following are possible causes of an enlarged kidney with non-homogeneous hyperechogenicity?", options: ["Glomerulonephritis and Amyloidosis", "Lymphoma, Metastases, and Polycystic kidneys", "Simple cyst and Ectopic kidney", "Hydronephrosis and Congenital agenesis"], correct: 1 },
             { mediaType: "image", imageSrc: SLIDE_IMAGES.slide7, mediaTitle: "Slide 7 — Ultrasound Image", tag: "Slide 7 • Diagnosis", question: "Based on the ultrasound appearance showing multiple dark fluid-filled cysts causing an enlarged, non-homogeneous kidney, what is the most likely diagnosis?", options: ["Polycystic kidney", "Normal kidney", "Amyloidosis", "Simple solitary cyst"], correct: 0 },
             { mediaType: "image", imageSrc: SLIDE_IMAGES.slide7, mediaTitle: "Slide 7 — Ultrasound Image", tag: "Slide 7 • Ultrasound", question: "Unlike Glomerulonephritis and Amyloidosis which cause homogeneous echogenicity, Lymphoma and Metastases cause what type of echogenicity in an enlarged kidney?", options: ["Anechoic", "Non-homogeneous hyperechogenicity", "Homogeneous hypoechogenicity", "Completely normal echogenicity"], correct: 1 },
 
-            // ================= SLIDE 8 (Unilateral enlargement — Text Only) =================
+            // SLIDE 8
             { mediaType: "none", tag: "Slide 8 • Pathology", question: "If one kidney appears to be enlarged but has normal echogenicity, what is the expected condition of the other kidney?", options: ["It is also enlarged", "It is small and atrophied", "It contains multiple simple cysts", "It has increased homogeneous echogenicity"], correct: 1 },
             { mediaType: "none", tag: "Slide 8 • Pathology", question: "What is the commonest cause of an enlarged kidney?", options: ["Amyloidosis", "Lymphoma", "Hydronephrosis", "Renal angiomyolipoma"], correct: 2 },
 
-            // ================= SLIDE 9 (Hydronephrosis — Image Only) =================
+            // SLIDE 9
             { mediaType: "image", imageSrc: SLIDE_IMAGES.slide9, mediaTitle: "Slide 9 — Ultrasound Image", tag: "Slide 9 • Diagnosis", question: "What is the diagnosis / what does this ultrasound image show?", options: ["Hydronephrosis", "Simple renal cyst", "Solid renal mass", "Renal angiomyolipoma"], correct: 0 },
 
-            // ================= SLIDE 10 (Simple cysts — Image) =================
+            // SLIDE 10
             { mediaType: "image", imageSrc: SLIDE_IMAGES.slide10, mediaTitle: "Slide 10 — Ultrasound Image", tag: "Slide 10 • Diagnosis", question: "What is the diagnosis / what does this ultrasound image show?", options: ["Simple renal cyst", "Solid renal mass", "Renal angiomyolipoma", "Hydronephrosis"], correct: 0 },
             { mediaType: "image", imageSrc: SLIDE_IMAGES.slide10, mediaTitle: "Slide 10 — Ultrasound Image", tag: "Slide 10 • Pathology", question: "Simple renal cysts can present as:", options: ["Always single only", "Always multiple only", "Either single or multiple", "Always associated with calcification"], correct: 2 },
 
-            // ================= SLIDE 11 (Renal angiomyolipoma — Image) =================
+            // SLIDE 11
             { mediaType: "image", imageSrc: SLIDE_IMAGES.slide11, mediaTitle: "Slide 11 — Ultrasound Image", tag: "Slide 11 • Diagnosis", question: "What is the diagnosis / what does this ultrasound image show?", options: ["Renal angiomyolipoma", "Simple renal cyst", "Hydronephrosis", "Solid renal mass"], correct: 0 },
 
-            // ================= SLIDE 12 (Solid renal mass — Image) =================
+            // SLIDE 12
             { mediaType: "image", imageSrc: SLIDE_IMAGES.slide12, mediaTitle: "Slide 12 — Ultrasound Image", tag: "Slide 12 • Diagnosis", question: "What is the diagnosis / what does this ultrasound image show?", options: ["Solid renal mass", "Simple renal cyst", "Hydronephrosis", "Complex non-homogeneous mass"], correct: 0 },
 
-            // ================= SLIDE 13 (Complex non homogeneous mass — Image) =================
+            // SLIDE 13
             { mediaType: "image", imageSrc: SLIDE_IMAGES.slide13, mediaTitle: "Slide 13 — Ultrasound Image", tag: "Slide 13 • Diagnosis", question: "What is the diagnosis / what does this ultrasound image show?", options: ["Complex non homogeneous mass", "Simple renal cyst", "Hydronephrosis", "Solid renal mass"], correct: 0 }
         ];
 
@@ -504,7 +502,7 @@
         }
 
         function getOptionClassName(idx, state, correctIdx) {
-            const base = "option-btn w-full flex items-center gap-2 p-2 sm:p-2.5 rounded-xl border-2 text-left transition-all ";
+            const base = "option-btn w-full flex items-center gap-1.5 sm:gap-2 p-1.5 sm:p-2.5 rounded-xl border-2 text-left transition-all ";
             if (state.status === "unanswered") {
                 return base + "border-slate-200 bg-white hover:border-sky-400 hover:bg-sky-50/40 text-slate-800 cursor-pointer";
             }
@@ -557,13 +555,13 @@
             }
             feedbackBanner.classList.remove("hidden");
             if (state.status === "correct") {
-                feedbackBanner.className = "mt-2 p-1.5 sm:p-2 rounded-lg text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 text-center bg-emerald-50 border border-emerald-200 text-emerald-800";
+                feedbackBanner.className = "mt-1.5 sm:mt-2 p-1.5 sm:p-2 rounded-lg text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 text-center bg-emerald-50 border border-emerald-200 text-emerald-800";
                 feedbackBanner.innerHTML = `Correct!`;
             } else if (state.status === "wrong" && state.revealed) {
-                feedbackBanner.className = "mt-2 p-1.5 sm:p-2 rounded-lg text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 text-center bg-rose-50 border border-rose-200 text-rose-800";
+                feedbackBanner.className = "mt-1.5 sm:mt-2 p-1.5 sm:p-2 rounded-lg text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 text-center bg-rose-50 border border-rose-200 text-rose-800";
                 feedbackBanner.innerHTML = `Wrong! Correct: <span class="text-emerald-700 font-extrabold">${LETTERS[q.correct]}) ${q.options[q.correct]}</span>`;
             } else if (state.status === "timeout") {
-                feedbackBanner.className = "mt-2 p-1.5 sm:p-2 rounded-lg text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 text-center bg-amber-50 border border-amber-200 text-amber-800";
+                feedbackBanner.className = "mt-1.5 sm:mt-2 p-1.5 sm:p-2 rounded-lg text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 text-center bg-amber-50 border border-amber-200 text-amber-800";
                 feedbackBanner.innerHTML = `Time's up (0)! Correct: <span class="text-emerald-700 font-extrabold">${LETTERS[q.correct]}) ${q.options[q.correct]}</span>`;
             }
         }
@@ -573,14 +571,13 @@
             const q = quizData[currentIndex];
             const state = userStates[currentIndex];
 
-            questionCounter.textContent = `Question ${currentIndex + 1} / ${quizData.length}`;
+            questionCounter.textContent = `Q ${currentIndex + 1} / ${quizData.length}`;
             questionTag.textContent = q.tag;
             diagramActiveBadge.textContent = q.tag;
 
             const pct = ((currentIndex + 1) / quizData.length) * 100;
             progressBar.style.width = `${pct}%`;
 
-            // Toggle Media Section (SVG vs Image vs None)
             if (q.mediaType === "svg") {
                 mediaSection.classList.remove("hidden");
                 svgWrapper.classList.remove("hidden");
@@ -613,11 +610,11 @@
                 btn.disabled = isLocked;
                 btn.className = getOptionClassName(idx, state, q.correct);
                 btn.innerHTML = `
-                    <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 border ${getLetterBadgeClass(idx, state, q.correct)}">
+                    <span class="w-5 h-5 sm:w-7 sm:h-7 rounded-md sm:rounded-lg flex items-center justify-center font-bold text-[10px] sm:text-xs shrink-0 border ${getLetterBadgeClass(idx, state, q.correct)}">
                         ${LETTERS[idx]}
                     </span>
-                    <span class="flex-1 text-left font-medium text-[11px] sm:text-sm leading-tight">${optText}</span>
-                    <span class="shrink-0 font-extrabold text-sm">${getOptionIcon(idx, state, q.correct)}</span>
+                    <span class="flex-1 text-left font-medium text-[11px] sm:text-sm leading-tight break-words">${optText}</span>
+                    <span class="shrink-0 font-extrabold text-xs sm:text-sm">${getOptionIcon(idx, state, q.correct)}</span>
                 `;
                 btn.addEventListener("click", () => handleSelectOption(idx));
                 optionsContainer.appendChild(btn);
@@ -650,7 +647,7 @@
 
                 let countdown = 4;
                 feedbackBanner.classList.remove("hidden");
-                feedbackBanner.className = "mt-2 p-1.5 sm:p-2 rounded-lg text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 text-center bg-rose-50 border border-rose-200 text-rose-800";
+                feedbackBanner.className = "mt-1.5 sm:mt-2 p-1.5 sm:p-2 rounded-lg text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 text-center bg-rose-50 border border-rose-200 text-rose-800";
                 feedbackBanner.innerHTML = `Wrong! Showing correct answer in <span id="reveal-sec" class="bg-rose-600 text-white px-1.5 py-0.5 rounded tabular-nums">${countdown}</span>s...`;
 
                 const targetQuestionIndex = currentIndex;
