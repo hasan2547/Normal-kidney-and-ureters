@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Normal Kidney & Ureters — Complete Radiology Quiz (Slides 1–13)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);
+            min-height: 100vh;
+        }
+        .option-btn {
+            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -4px rgba(14, 165, 233, 0.18);
+        }
+        .option-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.65; }
+        }
+        .timer-warning {
+            animation: pulse-soft 1s infinite;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased bg-gradient-to-br from-sky-50 via-slate-50 to-sky-100 h-[100dvh] w-full overflow-hidden flex flex-col">
+
+    <!-- 1. Top Status Bar (Very compact, fixed top) -->
+    <header id="sticky-top-bar" class="shrink-0 w-full bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm z-50">
+        <div class="w-full max-w-4xl mx-auto px-3 py-1.5 sm:px-5 sm:py-2">
+            <div class="flex items-center justify-between gap-2 mb-1">
+                <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                    <span id="question-counter" class="text-[11px] sm:text-xs font-extrabold text-slate-800 bg-slate-50 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md border border-slate-200">
+                        Question 1 / 42
+                    </span>
+                    <span id="question-tag" class="text-[11px] sm:text-xs font-semibold text-sky-700 bg-sky-100 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md">
+                        Slide 1
+                    </span>
+                </div>
+
+                <!-- 60s Countdown Timer -->
+                <div id="timer-box" class="flex items-center gap-1 bg-white border border-sky-200 text-sky-700 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md font-bold text-[11px] sm:text-xs shadow-sm transition-colors shrink-0">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span id="timer-text" class="tabular-nums">01:00</span>
+                </div>
+            </div>
+
+            <div class="w-full bg-slate-200 rounded-full h-1 overflow-hidden">
+                <div id="progress-bar" class="bg-gradient-to-r from-sky-500 to-teal-400 h-1 rounded-full transition-all duration-300" style="width: 2.38%;"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Quiz Workspace -->
+    <main id="quiz-screen" class="flex-1 min-h-0 w-full max-w-4xl mx-auto px-2.5 py-1.5 sm:px-5 sm:py-2 flex flex-col gap-1.5 sm:gap-2 overflow-hidden">
+
+        <!-- 2. Visual / Image Container (Shown dynamically based on slide) -->
+        <section id="media-section" class="flex-1 min-h-0 w-full bg-white rounded-xl sm:rounded-2xl shadow-sm border border-slate-200/80 p-1.5 sm:p-2 flex flex-col items-center justify-center overflow-hidden">
+            <div class="w-full flex items-center justify-between px-1 mb-0.5 shrink-0">
+                <span id="media-title" class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">Reference Diagram (1–11)</span>
+                <span id="diagram-active-badge" class="text-[10px] sm:text-xs font-bold text-sky-700 bg-sky-100 px-2 py-0.5 rounded-full">Image Title</span>
+            </div>
+
+            <!-- Slide 1 SVG Diagram -->
+            <div id="svg-wrapper" class="flex-1 min-h-0 w-full flex items-center justify-center overflow-hidden">
+                <svg id="kidney-svg" viewBox="0 0 560 440" class="w-full h-full max-h-full select-none" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Labeled cross-section of a normal kidney and ureter with numbers 1 through 11">
+                    <defs>
+                        <linearGradient id="pelvisGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#f6e3a8"/>
+                            <stop offset="100%" stop-color="#dfc376"/>
+                        </linearGradient>
+                        <linearGradient id="pyramidGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#e05a67"/>
+                            <stop offset="100%" stop-color="#b83244"/>
+                        </linearGradient>
+                        <linearGradient id="veinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#3b82f6"/>
+                            <stop offset="100%" stop-color="#1e40af"/>
+                        </linearGradient>
+                        <linearGradient id="arteryGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#ef4444"/>
+                            <stop offset="100%" stop-color="#991b1b"/>
+                        </linearGradient>
+                    </defs>
+
+                    <path d="M 272 52 C 174 52, 134 128, 134 218 C 134 316, 178 386, 266 386 C 314 386, 338 358, 344 318 L 326 286 C 318 320, 294 342, 266 342 C 202 342, 170 290, 170 218 C 170 150, 200 94, 272 94 C 318 94, 348 122, 356 168 L 382 162 C 370 96, 330 52, 272 52 Z"
+                          fill="#8b5a42" opacity="0.22"/>
+                    <path d="M 272 58 C 180 58, 142 132, 142 218 C 142 310, 184 378, 266 378 C 310 378, 336 350, 344 310 L 344 270 L 320 264 L 320 176 L 352 168 C 344 102, 316 58, 272 58 Z"
+                          fill="#f4a8b0" stroke="#7c4a36" stroke-width="5"/>
+                    <path d="M 316 266 C 328 272, 338 286, 340 310 L 346 410 L 324 410 L 318 312 C 316 296, 310 284, 300 278 Z"
+                          fill="url(#pelvisGrad)" stroke="#cbb069" stroke-width="1.5"/>
+                    <path d="M 306 274 C 292 272, 274 282, 262 296 C 254 286, 240 278, 226 280 C 238 268, 242 252, 224 242 C 238 232, 238 214, 220 202 C 238 194, 242 178, 228 164 C 242 162, 254 150, 258 134 C 268 148, 284 150, 294 136 C 298 152, 308 162, 320 166 C 302 182, 294 202, 294 222 C 294 244, 304 260, 326 268 Z"
+                          fill="url(#pelvisGrad)" stroke="#cbb069" stroke-width="1.2"/>
+                    <ellipse cx="268" cy="216" rx="7" ry="10" fill="#8b7148" opacity="0.55"/>
+                    <ellipse cx="282" cy="182" rx="6" ry="8" fill="#8b7148" opacity="0.45"/>
+                    <ellipse cx="268" cy="252" rx="6" ry="8" fill="#8b7148" opacity="0.45"/>
+                    <path d="M 244 88 C 266 78, 294 82, 308 98 L 288 138 C 278 144, 266 142, 258 134 Z" fill="url(#pyramidGrad)"/>
+                    <path d="M 316 112 C 334 118, 344 134, 342 152 L 306 158 C 300 152, 298 144, 296 138 Z" fill="url(#pyramidGrad)"/>
+                    <path d="M 192 122 C 206 106, 224 100, 238 106 L 238 154 C 228 160, 218 158, 212 152 Z" fill="url(#pyramidGrad)"/>
+                    <path d="M 164 176 C 170 158, 184 150, 200 152 L 222 188 C 222 198, 216 206, 206 208 L 166 204 Z" fill="url(#pyramidGrad)"/>
+                    <path d="M 164 232 C 166 218, 180 212, 198 216 L 222 238 C 222 248, 214 256, 202 258 L 168 258 Z" fill="url(#pyramidGrad)"/>
+                    <path d="M 184 286 C 188 272, 202 266, 220 268 L 236 286 C 234 298, 224 306, 210 308 Z" fill="url(#pyramidGrad)"/>
+                    <path d="M 226 328 C 238 312, 256 306, 274 314 L 284 342 C 266 352, 242 350, 226 340 Z" fill="url(#pyramidGrad)"/>
+                    <g stroke="#f7a0a5" stroke-width="0.8" opacity="0.55">
+                        <line x1="264" y1="88" x2="270" y2="136"/>
+                        <line x1="280" y1="86" x2="276" y2="138"/>
+                        <line x1="296" y1="94" x2="282" y2="136"/>
+                        <line x1="176" y1="176" x2="216" y2="192"/>
+                        <line x1="184" y1="164" x2="218" y2="188"/>
+                        <line x1="174" y1="234" x2="214" y2="244"/>
+                        <line x1="196" y1="280" x2="228" y2="290"/>
+                        <line x1="248" y1="322" x2="262" y2="342"/>
+                    </g>
+                    <g>
+                        <circle cx="236" cy="204" r="3" fill="#2563eb"/>
+                        <circle cx="242" cy="212" r="2.5" fill="#dc2626"/>
+                        <circle cx="232" cy="264" r="3" fill="#2563eb"/>
+                        <circle cx="242" cy="272" r="2.5" fill="#dc2626"/>
+                        <circle cx="264" cy="148" r="2.5" fill="#2563eb"/>
+                        <circle cx="272" cy="152" r="2.2" fill="#dc2626"/>
+                        <circle cx="294" cy="264" r="2.8" fill="#2563eb"/>
+                        <circle cx="288" cy="270" r="2.3" fill="#dc2626"/>
+                    </g>
+                    <path d="M 386 196 L 320 210 C 310 212, 304 202, 294 200 C 292 206, 296 216, 306 218 L 322 222 L 386 214 Z"
+                          fill="url(#veinGrad)" stroke="#17306b" stroke-width="1"/>
+                    <ellipse cx="386" cy="205" rx="6" ry="9" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1"/>
+                    <path d="M 386 226 L 326 232 C 314 234, 302 246, 296 254 C 304 256, 316 248, 328 244 L 386 242 Z"
+                          fill="url(#arteryGrad)" stroke="#8c1912" stroke-width="1"/>
+                    <ellipse cx="386" cy="234" rx="5.5" ry="8" fill="#991b1b" stroke="#fca5a5" stroke-width="1"/>
+                    <g stroke="#334155" stroke-width="1.4" stroke-linecap="round">
+                        <line x1="88" y1="68" x2="255" y2="74"/>
+                        <line x1="88" y1="138" x2="198" y2="132"/>
+                        <line x1="88" y1="196" x2="216" y2="196"/>
+                        <line x1="88" y1="252" x2="192" y2="210"/>
+                        <line x1="88" y1="312" x2="146" y2="306"/>
+                        <line x1="88" y1="364" x2="232" y2="266"/>
+                        <line x1="444" y1="74" x2="262" y2="154"/>
+                        <line x1="444" y1="136" x2="278" y2="210"/>
+                        <line x1="444" y1="205" x2="394" y2="205"/>
+                        <line x1="444" y1="234" x2="394" y2="234"/>
+                        <line x1="444" y1="348" x2="344" y2="348"/>
+                    </g>
+                    <g font-family="Inter, sans-serif" font-weight="800" font-size="14" text-anchor="middle" dominant-baseline="central">
+                        <g id="badge-1"><circle cx="72" cy="68" r="15" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><text x="72" y="68" fill="#0f172a">1</text></g>
+                        <g id="badge-2"><circle cx="72" cy="138" r="15" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><text x="72" y="138" fill="#0f172a">2</text></g>
+                        <g id="badge-3"><circle cx="72" cy="196" r="15" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><text x="72" y="196" fill="#0f172a">3</text></g>
+                        <g id="badge-4"><circle cx="72" cy="252" r="15" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><text x="72" y="252" fill="#0f172a">4</text></g>
+                        <g id="badge-5"><circle cx="72" cy="312" r="15" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><text x="72" y="312" fill="#0f172a">5</text></g>
+                        <g id="badge-6"><circle cx="72" cy="364" r="15" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><text x="72" y="364" fill="#0f172a">6</text></g>
+                        <g id="badge-7"><circle cx="460" cy="74" r="15" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><text x="460" y="74" fill="#0f172a">7</text></g>
+                        <g id="badge-8"><circle cx="460" cy="136" r="15" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><text x="460" y="136" fill="#0f172a">8</text></g>
+                        <g id="badge-9"><circle cx="460" cy="205" r="15" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.2"/><text x="460" y="205" fill="#1d4ed8">9</text></g>
+                        <g id="badge-10"><circle cx="460" cy="234" r="15" fill="#ffffff" stroke="#b91c1c" stroke-width="2.2"/><text x="460" y="234" fill="#b91c1c">10</text></g>
+                        <g id="badge-11"><circle cx="460" cy="348" r="15" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><text x="460" y="348" fill="#0f172a">11</text></g>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Dynamic Ultrasound Image Slot (For Slides 4, 6, 7, 9, 10, 11, 12, 13) -->
+            <div id="img-wrapper" class="hidden flex-1 min-h-0 w-full flex flex-col items-center justify-center overflow-hidden relative bg-slate-900 rounded-lg">
+                <img id="slide-image" src="" alt="Ultrasound Image" class="max-w-full max-h-full object-contain hidden" onerror="handleImageError(this)" onload="handleImageLoad(this)">
+                <div id="img-placeholder" class="text-center p-4 text-slate-300 flex flex-col items-center justify-center gap-1.5">
+                    <svg class="w-10 h-10 text-sky-400 opacity-80" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    <p class="text-xs sm:text-sm font-bold text-white" id="placeholder-title">Image Slot</p>
+                    <p class="text-[10px] sm:text-xs text-slate-400">Add image file: <code id="placeholder-filename" class="bg-slate-800 text-sky-300 px-1.5 py-0.5 rounded font-mono">images/slide4.jpg</code></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Question & Options Block -->
+        <section id="question-section" class="shrink-0 w-full bg-white rounded-xl sm:rounded-2xl shadow-sm border border-slate-200/80 p-2.5 sm:p-3.5">
+            <h2 id="question-text" class="text-sm sm:text-base font-bold text-slate-900 leading-snug mb-2">
+                What does this image show?
+            </h2>
+
+            <!-- 2x2 Grid for Options -->
+            <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2.5">
+                <!-- Injected dynamically -->
+            </div>
+
+            <!-- Compact Feedback Banner -->
+            <div id="feedback-banner" class="hidden mt-2 p-1.5 sm:p-2 rounded-lg text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 text-center">
+            </div>
+        </section>
+    </main>
+
+    <!-- 4. Bottom Navigation Bar -->
+    <footer id="bottom-nav" class="shrink-0 w-full bg-white border-t border-slate-200 shadow-[0_-2px_8px_rgba(0,0,0,0.03)] z-40">
+        <div class="w-full max-w-4xl mx-auto px-3 py-2 sm:px-5 sm:py-2.5 flex items-center justify-between gap-3">
+            <button id="prev-btn" type="button" class="flex items-center justify-center gap-1.5 px-4 py-1.5 sm:px-5 sm:py-2 rounded-xl font-bold text-xs sm:text-sm border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+                </svg>
+                <span>Previous</span>
+            </button>
+
+            <button id="next-btn" type="button" class="flex items-center justify-center gap-1.5 px-5 py-1.5 sm:px-6 sm:py-2 rounded-xl font-bold text-xs sm:text-sm bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition-colors">
+                <span id="next-btn-text">Next</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Final Results Screen -->
+    <main id="results-screen" class="hidden flex-1 min-h-0 w-full max-w-2xl mx-auto p-3 sm:p-5 flex items-center justify-center overflow-y-auto">
+        <div class="w-full bg-white rounded-2xl shadow-lg border border-slate-100 p-5 sm:p-7 animate-fade-in">
+            <div class="text-center mb-5">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-3 rounded-full bg-gradient-to-br from-sky-500 to-teal-500 text-white flex flex-col items-center justify-center shadow-lg">
+                    <span id="final-score" class="text-3xl sm:text-4xl font-extrabold tabular-nums">0/42</span>
+                    <span id="final-percent" class="text-xs sm:text-sm font-semibold opacity-90">0%</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Quiz Completed!</h2>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5 mb-5">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 sm:p-3.5 text-center">
+                    <div id="stat-correct" class="text-xl sm:text-2xl font-extrabold text-emerald-700">0</div>
+                    <div class="text-xs font-bold text-emerald-800 mt-0.5">Correct</div>
+                </div>
+                <div class="bg-rose-50 border border-rose-200 rounded-xl p-2.5 sm:p-3.5 text-center">
+                    <div id="stat-wrong" class="text-xl sm:text-2xl font-extrabold text-rose-700">0</div>
+                    <div class="text-xs font-bold text-rose-800 mt-0.5">Wrong</div>
+                </div>
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 sm:p-3.5 text-center">
+                    <div id="stat-unanswered" class="text-xl sm:text-2xl font-extrabold text-amber-700">0</div>
+                    <div class="text-xs font-bold text-amber-800 mt-0.5">Unanswered</div>
+                </div>
+            </div>
+
+            <div class="flex justify-center">
+                <button id="restart-btn" type="button" class="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-3 bg-gradient-to-r from-sky-600 to-teal-500 hover:from-sky-700 hover:to-teal-600 text-white font-bold rounded-xl shadow-md transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    <span>Restart Quiz</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        /*
+         * IMAGE PATHS CONFIGURATION (تقدر تغير مسارات الصور هنا بسهولة)
+         * ضع صورك داخل مجلد اسمه images بنفس المجلد الموجود فيه ملف HTML
+         */
+        const SLIDE_IMAGES = {
+            slide4:  "images/slide4_normal_kidney_numbered.jpg", // الصورة المرقمة من 1 إلى 6
+            slide6:  "images/slide6_amyloidosis.jpg",            // صورة Amyloidosis (يفضل قص الكتابة السفلية)
+            slide7:  "images/slide7_polycystic_kidney.jpg",      // صورة Polycystic kidney
+            slide9:  "images/slide9_hydronephrosis.jpg",         // صورة Hydronephrosis
+            slide10: "images/slide10_simple_cyst.jpg",           // صورة Simple renal cyst
+            slide11: "images/slide11_angiomyolipoma.jpg",        // صورة Renal angiomyolipoma
+            slide12: "images/slide12_solid_mass.jpg",            // صورة Solid renal mass
+            slide13: "images/slide13_complex_mass.jpg"           // صورة Complex non-homogeneous mass
+        };
+
+        // All 42 Questions (Slides 1 to 13)
+        const quizData = [
+            // ================= SLIDE 1 (Interactive SVG Diagram) =================
+            { mediaType: "svg", mediaTitle: "Slide 1 — Reference Diagram (1–11)", tag: "Slide 1 • Image Title", labelNum: null, question: "What does this image show?", options: ["Normal liver and gallbladder", "Normal kidney and ureters", "Urinary bladder anatomy", "Normal spleen and pancreas"], correct: 1 },
+            { mediaType: "svg", mediaTitle: "Slide 1 — Reference Diagram (1–11)", tag: "Slide 1 • Label 1", labelNum: 1, question: "What is the name of the structure labeled 1?", options: ["Capsule", "Cortex", "Major calyces", "Ureter"], correct: 1 },
+            { mediaType: "svg", mediaTitle: "Slide 1 — Reference Diagram (1–11)", tag: "Slide 1 • Label 2", labelNum: 2, question: "What is the name of the structure labeled 2?", options: ["Medulla (pyramids)", "Medulla (papilla)", "Minor calyces", "Renal artery"], correct: 0 },
+            { mediaType: "svg", mediaTitle: "Slide 1 — Reference Diagram (1–11)", tag: "Slide 1 • Label 3", labelNum: 3, question: "What is the name of the structure labeled 3?", options: ["Cortex (Columns of Bertin)", "Medulla (pyramids)", "Medulla (papilla)", "Renal vein"], correct: 2 },
+            { mediaType: "svg", mediaTitle: "Slide 1 — Reference Diagram (1–11)", tag: "Slide 1 • Label 4", labelNum: 4, question: "What is the name of the structure labeled 4?", options: ["Capsule", "Arterial-venous branches", "Cortex (Columns of Bertin)", "Minor calyces"], correct: 2 },
+            { mediaType: "svg", mediaTitle: "Slide 1 — Reference Diagram (1–11)", tag: "Slide 1 • Label 5", labelNum: 5, question: "What is the name of the structure labeled 5?", options: ["Cortex", "Capsule", "Ureter", "Major calyces"], correct: 1 },
+            { mediaType: "svg", mediaTitle: "Slide 1 — Reference Diagram (1–11)", tag: "Slide 1 • Label 6", labelNum: 6, question: "What is the name of the structure labeled 6?", options: ["Renal vein", "Renal artery", "Arterial-venous branches", "Medulla (papilla)"], correct: 2 },
+            { mediaType: "svg", mediaTitle: "Slide 1 — Reference Diagram (1–11)", tag: "Slide 1 • Label 7", labelNum: 7, question: "What is the name of the structure labeled 7?", options: ["Major calyces", "Minor calyces", "Capsule", "Cortex"], correct: 1 },
+            { mediaType: "svg", mediaTitle: "Slide 1 — Reference Diagram (1–11)", tag: "Slide 1 • Label 8", labelNum: 8, question: "What is the name of the structure labeled 8?", options: ["Minor calyces", "Ureter", "Major calyces", "Renal vein"], correct: 2 },
+            { mediaType: "svg", mediaTitle: "Slide 1 — Reference Diagram (1–11)", tag: "Slide 1 • Label 9", labelNum: 9, question: "What is the name of the structure labeled 9 (blue vessel)?", options: ["Renal artery", "Renal vein", "Arterial-venous branches", "Ureter"], correct: 1 },
+            { mediaType: "svg", mediaTitle: "Slide 1 — Reference Diagram (1–11)", tag: "Slide 1 • Label 10", labelNum: 10, question: "What is the name of the structure labeled 10 (red vessel)?", options: ["Renal vein", "Arterial-venous branches", "Renal artery", "Major calyces"], correct: 2 },
+            { mediaType: "svg", mediaTitle: "Slide 1 — Reference Diagram (1–11)", tag: "Slide 1 • Label 11", labelNum: 11, question: "What is the name of the structure labeled 11?", options: ["Capsule", "Minor calyces", "Renal artery", "Ureter"], correct: 3 },
+
+            // ================= SLIDE 2 (Normal kidney and ureters — Text Only) =================
+            { mediaType: "none", tag: "Slide 2 • Measurements", question: "In adults, a difference in length between the two kidneys of more than what value is considered abnormal?", options: ["1 cm", "1.5 cm", "2 cm", "3 cm"], correct: 2 },
+            { mediaType: "none", tag: "Slide 2 • Measurements", question: "What is the normal length of an adult kidney?", options: ["6–8 cm", "9–12 cm", "12–15 cm", "14–16 cm"], correct: 1 },
+            { mediaType: "none", tag: "Slide 2 • Measurements", question: "What is the normal width of an adult kidney?", options: ["2–3 cm", "4–6 cm", "7–9 cm", "Up to 3.5 cm"], correct: 1 },
+            { mediaType: "none", tag: "Slide 2 • Anatomy", question: "Normally, the renal sinus occupies about what fraction of the kidney?", options: ["One-quarter (1/4)", "One-third (1/3)", "One-half (1/2)", "Two-thirds (2/3)"], correct: 1 },
+            { mediaType: "none", tag: "Slide 2 • Newborn", question: "What are the approximate normal kidney dimensions (length and width) in a newborn?", options: ["4 cm long and 2 cm wide", "6 cm long and 3 cm wide", "9 cm long and 4 cm wide", "2 cm long and 1 cm wide"], correct: 0 },
+
+            // ================= SLIDE 3 (Normal kidney ultrasound — Text Only) =================
+            { mediaType: "none", tag: "Slide 3 • Ultrasound", question: "How does the renal capsule typically appear on a renal ultrasound?", options: ["Dark anechoic ring", "Bright, smooth, echogenic line around the kidney", "Hypoechoic pyramid", "Poorly defined irregular border"], correct: 1 },
+            { mediaType: "none", tag: "Slide 3 • Ultrasound", question: "On a normal renal ultrasound, which part of the kidney is the most echogenic?", options: ["Renal cortex", "Medullary pyramids", "Renal sinus", "Renal vein"], correct: 2 },
+            { mediaType: "none", tag: "Slide 3 • Ultrasound", question: "How do the renal cortex and medullary pyramids normally appear on ultrasound?", options: ["Both are hypoechoic", "Both are very echogenic (bright)", "Cortex is anechoic, pyramids are hyperechoic", "Cortex is bright, pyramids are calcified"], correct: 0 },
+            { mediaType: "none", tag: "Slide 3 • Ultrasound", question: "Where are the renal arteries and veins best seen during a renal ultrasound?", options: ["Within the renal capsule", "Inside the medullary pyramids", "At the hilum", "Along the outer cortex"], correct: 2 },
+
+            // ================= SLIDE 4 (Numbered Ultrasound Image 1–6) =================
+            { mediaType: "image", imageSrc: SLIDE_IMAGES.slide4, mediaTitle: "Slide 4 — Ultrasound Diagram (1–6)", tag: "Slide 4 • Diagnosis", question: "What is the diagnosis / what does this ultrasound image show?", options: ["Normal kidney ultrasound", "Hydronephrosis", "Polycystic kidney", "Simple renal cyst"], correct: 0 },
+            { mediaType: "image", imageSrc: SLIDE_IMAGES.slide4, mediaTitle: "Slide 4 — Ultrasound Diagram (1–6)", tag: "Slide 4 • Label 1", question: "What structure is labeled number 1?", options: ["Renal Sinus", "Medullary Pyramids", "Renal Cortex", "Minor Calyces"], correct: 1 },
+            { mediaType: "image", imageSrc: SLIDE_IMAGES.slide4, mediaTitle: "Slide 4 — Ultrasound Diagram (1–6)", tag: "Slide 4 • Label 2", question: "What structure is labeled number 2?", options: ["Renal Pelvis", "Renal Cortex", "Renal Sinus", "Major Calyces"], correct: 2 },
+            { mediaType: "image", imageSrc: SLIDE_IMAGES.slide4, mediaTitle: "Slide 4 — Ultrasound Diagram (1–6)", tag: "Slide 4 • Label 3", question: "What structure is labeled number 3?", options: ["Renal Cortex", "Medullary Pyramids", "Renal Pelvis", "Minor Calyces"], correct: 0 },
+            { mediaType: "image", imageSrc: SLIDE_IMAGES.slide4, mediaTitle: "Slide 4 — Ultrasound Diagram (1–6)", tag: "Slide 4 • Label 4", question: "What structure is labeled number 4?", options: ["Major Calyces", "Renal Sinus", "Renal Pelvis", "Minor Calyces"], correct: 3 },
+            { mediaType: "image", imageSrc: SLIDE_IMAGES.slide4, mediaTitle: "Slide 4 — Ultrasound Diagram (1–6)", tag: "Slide 4 • Label 5", question: "What structure is labeled number 5?", options: ["Minor Calyces", "Major Calyces", "Medullary Pyramids", "Renal Cortex"], correct: 1 },
+            { mediaType: "image", imageSrc: SLIDE_IMAGES.slide4, mediaTitle: "Slide 4 — Ultrasound Diagram (1–6)", tag: "Slide 4 • Label 6", question: "What structure is labeled number 6?", options: ["Renal Pelvis", "Renal Sinus", "Major Calyces", "Renal Cortex"], correct: 0 },
+
+            // ================= SLIDE 5 (Absent kidney at normal site — Text Only) =================
+            { mediaType: "none", tag: "Slide 5 • Pathology", question: "Which of the following is NOT a cause of an absent kidney at its normal site?", options: ["Congenital agenesis", "Surgical removal", "Ectopic kidney", "Hydronephrosis"], correct: 3 },
+            { mediaType: "none", tag: "Slide 5 • Pathology", question: "If one kidney has been surgically removed or is absent due to agenesis, what typically happens to the other kidney?", options: ["It becomes small and atrophied", "It remains unchanged in size", "It will be enlarged in size", "It becomes ectopic"], correct: 2 },
+            { mediaType: "none", tag: "Slide 5 • Pathology", question: "When a kidney is absent at its normal anatomical site but is located elsewhere in the body, this is known as:", options: ["Congenital agenesis", "Ectopic kidney", "Compensatory hypertrophy", "Renal cyst"], correct: 1 },
+
+            // ================= SLIDE 6 (Bilateral enlargement / Amyloidosis — Image) =================
+            { mediaType: "image", imageSrc: SLIDE_IMAGES.slide6, mediaTitle: "Slide 6 — Sagittal Ultrasound", tag: "Slide 6 • Diagnosis", question: "What is the diagnosis / what does this sagittal ultrasound image show?", options: ["Amyloidosis", "Simple renal cyst", "Hydronephrosis", "Ectopic kidney"], correct: 0 },
+            { mediaType: "image", imageSrc: SLIDE_IMAGES.slide6, mediaTitle: "Slide 6 — Sagittal Ultrasound", tag: "Slide 6 • Pathology", question: "Which of the following causes bilateral kidney enlargement with increased homogeneous echogenicity?", options: ["Glomerulonephritis and Amyloidosis", "Lymphoma and Metastases", "Polycystic kidneys and Hydronephrosis", "Simple cysts and Renal angiomyolipoma"], correct: 0 },
+            { mediaType: "image", imageSrc: SLIDE_IMAGES.slide6, mediaTitle: "Slide 6 — Sagittal Ultrasound", tag: "Slide 6 • Ultrasound", question: "On ultrasound, the enlarged kidney shown in this case (Amyloidosis) demonstrates what characteristic appearance?", options: ["Diffuse increased echogenicity of the cortex", "Anechoic fluid-filled cavity", "Multiple non-homogeneous masses", "Complete absence of the renal sinus"], correct: 0 },
+
+            // ================= SLIDE 7 (Non-homogeneous enlargement / Polycystic — Image) =================
+            { mediaType: "image", imageSrc: SLIDE_IMAGES.slide7, mediaTitle: "Slide 7 — Ultrasound Image", tag: "Slide 7 • Pathology", question: "Which of the following are possible causes of an enlarged kidney with non-homogeneous hyperechogenicity?", options: ["Glomerulonephritis and Amyloidosis", "Lymphoma, Metastases, and Polycystic kidneys", "Simple cyst and Ectopic kidney", "Hydronephrosis and Congenital agenesis"], correct: 1 },
+            { mediaType: "image", imageSrc: SLIDE_IMAGES.slide7, mediaTitle: "Slide 7 — Ultrasound Image", tag: "Slide 7 • Diagnosis", question: "Based on the ultrasound appearance showing multiple dark fluid-filled cysts causing an enlarged, non-homogeneous kidney, what is the most likely diagnosis?", options: ["Polycystic kidney", "Normal kidney", "Amyloidosis", "Simple solitary cyst"], correct: 0 },
+            { mediaType: "image", imageSrc: SLIDE_IMAGES.slide7, mediaTitle: "Slide 7 — Ultrasound Image", tag: "Slide 7 • Ultrasound", question: "Unlike Glomerulonephritis and Amyloidosis which cause homogeneous echogenicity, Lymphoma and Metastases cause what type of echogenicity in an enlarged kidney?", options: ["Anechoic", "Non-homogeneous hyperechogenicity", "Homogeneous hypoechogenicity", "Completely normal echogenicity"], correct: 1 },
+
+            // ================= SLIDE 8 (Unilateral enlargement — Text Only) =================
+            { mediaType: "none", tag: "Slide 8 • Pathology", question: "If one kidney appears to be enlarged but has normal echogenicity, what is the expected condition of the other kidney?", options: ["It is also enlarged", "It is small and atrophied", "It contains multiple simple cysts", "It has increased homogeneous echogenicity"], correct: 1 },
+            { mediaType: "none", tag: "Slide 8 • Pathology", question: "What is the commonest cause of an enlarged kidney?", options: ["Amyloidosis", "Lymphoma", "Hydronephrosis", "Renal angiomyolipoma"], correct: 2 },
+
+            // ================= SLIDE 9 (Hydronephrosis — Image Only) =================
+            { mediaType: "image", imageSrc: SLIDE_IMAGES.slide9, mediaTitle: "Slide 9 — Ultrasound Image", tag: "Slide 9 • Diagnosis", question: "What is the diagnosis / what does this ultrasound image show?", options: ["Hydronephrosis", "Simple renal cyst", "Solid renal mass", "Renal angiomyolipoma"], correct: 0 },
+
+            // ================= SLIDE 10 (Simple cysts — Image) =================
+            { mediaType: "image", imageSrc: SLIDE_IMAGES.slide10, mediaTitle: "Slide 10 — Ultrasound Image", tag: "Slide 10 • Diagnosis", question: "What is the diagnosis / what does this ultrasound image show?", options: ["Simple renal cyst", "Solid renal mass", "Renal angiomyolipoma", "Hydronephrosis"], correct: 0 },
+            { mediaType: "image", imageSrc: SLIDE_IMAGES.slide10, mediaTitle: "Slide 10 — Ultrasound Image", tag: "Slide 10 • Pathology", question: "Simple renal cysts can present as:", options: ["Always single only", "Always multiple only", "Either single or multiple", "Always associated with calcification"], correct: 2 },
+
+            // ================= SLIDE 11 (Renal angiomyolipoma — Image) =================
+            { mediaType: "image", imageSrc: SLIDE_IMAGES.slide11, mediaTitle: "Slide 11 — Ultrasound Image", tag: "Slide 11 • Diagnosis", question: "What is the diagnosis / what does this ultrasound image show?", options: ["Renal angiomyolipoma", "Simple renal cyst", "Hydronephrosis", "Solid renal mass"], correct: 0 },
+
+            // ================= SLIDE 12 (Solid renal mass — Image) =================
+            { mediaType: "image", imageSrc: SLIDE_IMAGES.slide12, mediaTitle: "Slide 12 — Ultrasound Image", tag: "Slide 12 • Diagnosis", question: "What is the diagnosis / what does this ultrasound image show?", options: ["Solid renal mass", "Simple renal cyst", "Hydronephrosis", "Complex non-homogeneous mass"], correct: 0 },
+
+            // ================= SLIDE 13 (Complex non homogeneous mass — Image) =================
+            { mediaType: "image", imageSrc: SLIDE_IMAGES.slide13, mediaTitle: "Slide 13 — Ultrasound Image", tag: "Slide 13 • Diagnosis", question: "What is the diagnosis / what does this ultrasound image show?", options: ["Complex non homogeneous mass", "Simple renal cyst", "Hydronephrosis", "Solid renal mass"], correct: 0 }
+        ];
+
+        const LETTERS = ["A", "B", "C", "D"];
+        const TIME_PER_QUESTION = 60;
+
+        let currentIndex = 0;
+        let userStates = [];
+        let questionTimer = null;
+        let timeLeft = TIME_PER_QUESTION;
+        let revealInterval = null;
+
+        const stickyTopBar = document.getElementById("sticky-top-bar");
+        const bottomNav = document.getElementById("bottom-nav");
+        const quizScreen = document.getElementById("quiz-screen");
+        const resultsScreen = document.getElementById("results-screen");
+        const restartBtn = document.getElementById("restart-btn");
+        const prevBtn = document.getElementById("prev-btn");
+        const nextBtn = document.getElementById("next-btn");
+        const nextBtnText = document.getElementById("next-btn-text");
+
+        const questionCounter = document.getElementById("question-counter");
+        const questionTag = document.getElementById("question-tag");
+        const progressBar = document.getElementById("progress-bar");
+        const timerBox = document.getElementById("timer-box");
+        const timerText = document.getElementById("timer-text");
+
+        const mediaSection = document.getElementById("media-section");
+        const mediaTitle = document.getElementById("media-title");
+        const diagramActiveBadge = document.getElementById("diagram-active-badge");
+        const svgWrapper = document.getElementById("svg-wrapper");
+        const imgWrapper = document.getElementById("img-wrapper");
+        const slideImage = document.getElementById("slide-image");
+        const imgPlaceholder = document.getElementById("img-placeholder");
+        const placeholderTitle = document.getElementById("placeholder-title");
+        const placeholderFilename = document.getElementById("placeholder-filename");
+
+        const questionSection = document.getElementById("question-section");
+        const questionText = document.getElementById("question-text");
+        const optionsContainer = document.getElementById("options-container");
+        const feedbackBanner = document.getElementById("feedback-banner");
+
+        function handleImageError(img) {
+            img.classList.add("hidden");
+            imgPlaceholder.classList.remove("hidden");
+        }
+
+        function handleImageLoad(img) {
+            img.classList.remove("hidden");
+            imgPlaceholder.classList.add("hidden");
+        }
+
+        function initQuizState() {
+            userStates = quizData.map(() => ({
+                selected: null,
+                status: "unanswered",
+                revealed: false
+            }));
+            currentIndex = 0;
+        }
+
+        function clearAllTimers() {
+            if (questionTimer) {
+                clearInterval(questionTimer);
+                questionTimer = null;
+            }
+            if (revealInterval) {
+                clearInterval(revealInterval);
+                revealInterval = null;
+            }
+        }
+
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+        }
+
+        function updateTimerDisplay() {
+            timerText.textContent = formatTime(timeLeft);
+            if (timeLeft <= 10) {
+                timerBox.className = "flex items-center gap-1 bg-rose-50 border border-rose-300 text-rose-700 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md font-bold text-[11px] sm:text-xs shadow-sm timer-warning shrink-0";
+            } else {
+                timerBox.className = "flex items-center gap-1 bg-white border border-sky-200 text-sky-700 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md font-bold text-[11px] sm:text-xs shadow-sm transition-colors shrink-0";
+            }
+        }
+
+        function highlightDiagramBadge(activeNum) {
+            for (let i = 1; i <= 11; i++) {
+                const group = document.getElementById(`badge-${i}`);
+                if (!group) continue;
+                const circle = group.querySelector("circle");
+                const text = group.querySelector("text");
+                if (i === activeNum) {
+                    circle.setAttribute("fill", "#0284c7");
+                    circle.setAttribute("stroke", "#0369a1");
+                    circle.setAttribute("r", "17");
+                    text.setAttribute("fill", "#ffffff");
+                } else {
+                    circle.setAttribute("fill", "#ffffff");
+                    circle.setAttribute("r", "15");
+                    if (i === 9) {
+                        circle.setAttribute("stroke", "#1d4ed8");
+                        text.setAttribute("fill", "#1d4ed8");
+                    } else if (i === 10) {
+                        circle.setAttribute("stroke", "#b91c1c");
+                        text.setAttribute("fill", "#b91c1c");
+                    } else {
+                        circle.setAttribute("stroke", "#0f172a");
+                        text.setAttribute("fill", "#0f172a");
+                    }
+                }
+            }
+        }
+
+        function startQuestionTimer() {
+            clearAllTimers();
+            const state = userStates[currentIndex];
+            if (state.status !== "unanswered") {
+                timerText.textContent = state.status === "timeout" ? "00:00" : "Done";
+                timerBox.className = "flex items-center gap-1 bg-slate-100 border border-slate-200 text-slate-600 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md font-bold text-[11px] sm:text-xs shrink-0";
+                return;
+            }
+
+            timeLeft = TIME_PER_QUESTION;
+            updateTimerDisplay();
+
+            questionTimer = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+
+                if (timeLeft <= 0) {
+                    clearInterval(questionTimer);
+                    questionTimer = null;
+                    handleTimeout();
+                }
+            }, 1000);
+        }
+
+        function handleTimeout() {
+            const state = userStates[currentIndex];
+            if (state.status === "unanswered") {
+                state.status = "timeout";
+                state.revealed = true;
+            }
+            if (currentIndex < quizData.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function getOptionClassName(idx, state, correctIdx) {
+            const base = "option-btn w-full flex items-center gap-2 p-2 sm:p-2.5 rounded-xl border-2 text-left transition-all ";
+            if (state.status === "unanswered") {
+                return base + "border-slate-200 bg-white hover:border-sky-400 hover:bg-sky-50/40 text-slate-800 cursor-pointer";
+            }
+            if (state.status === "correct" && idx === correctIdx) {
+                return base + "border-emerald-500 bg-emerald-50 text-emerald-900 shadow-sm cursor-default";
+            }
+            if (state.status === "wrong") {
+                if (idx === state.selected) {
+                    return base + "border-rose-500 bg-rose-50 text-rose-900 shadow-sm cursor-default";
+                }
+                if (state.revealed && idx === correctIdx) {
+                    return base + "border-emerald-500 bg-emerald-50 text-emerald-900 shadow-sm cursor-default";
+                }
+            }
+            if (state.status === "timeout" && idx === correctIdx) {
+                return base + "border-emerald-500 bg-emerald-50 text-emerald-900 shadow-sm cursor-default";
+            }
+            return base + "border-slate-200 bg-slate-50 text-slate-400 cursor-default opacity-80";
+        }
+
+        function getLetterBadgeClass(idx, state, correctIdx) {
+            if (state.status === "unanswered") {
+                return "bg-slate-100 border-slate-200 text-slate-700";
+            }
+            if ((state.status === "correct" || state.status === "timeout" || (state.status === "wrong" && state.revealed)) && idx === correctIdx) {
+                return "bg-emerald-500 border-emerald-500 text-white";
+            }
+            if (state.status === "wrong" && idx === state.selected) {
+                return "bg-rose-500 border-rose-500 text-white";
+            }
+            return "bg-slate-100 border-slate-200 text-slate-400";
+        }
+
+        function getOptionIcon(idx, state, correctIdx) {
+            if (state.status === "unanswered") return "";
+            if ((state.status === "correct" || state.status === "timeout" || (state.status === "wrong" && state.revealed)) && idx === correctIdx) {
+                return "✓";
+            }
+            if (state.status === "wrong" && idx === state.selected) {
+                return "✕";
+            }
+            return "";
+        }
+
+        function updateFeedbackBanner(state, q) {
+            if (state.status === "unanswered") {
+                feedbackBanner.classList.add("hidden");
+                feedbackBanner.innerHTML = "";
+                return;
+            }
+            feedbackBanner.classList.remove("hidden");
+            if (state.status === "correct") {
+                feedbackBanner.className = "mt-2 p-1.5 sm:p-2 rounded-lg text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 text-center bg-emerald-50 border border-emerald-200 text-emerald-800";
+                feedbackBanner.innerHTML = `Correct!`;
+            } else if (state.status === "wrong" && state.revealed) {
+                feedbackBanner.className = "mt-2 p-1.5 sm:p-2 rounded-lg text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 text-center bg-rose-50 border border-rose-200 text-rose-800";
+                feedbackBanner.innerHTML = `Wrong! Correct: <span class="text-emerald-700 font-extrabold">${LETTERS[q.correct]}) ${q.options[q.correct]}</span>`;
+            } else if (state.status === "timeout") {
+                feedbackBanner.className = "mt-2 p-1.5 sm:p-2 rounded-lg text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 text-center bg-amber-50 border border-amber-200 text-amber-800";
+                feedbackBanner.innerHTML = `Time's up (0)! Correct: <span class="text-emerald-700 font-extrabold">${LETTERS[q.correct]}) ${q.options[q.correct]}</span>`;
+            }
+        }
+
+        function renderQuestion() {
+            clearAllTimers();
+            const q = quizData[currentIndex];
+            const state = userStates[currentIndex];
+
+            questionCounter.textContent = `Question ${currentIndex + 1} / ${quizData.length}`;
+            questionTag.textContent = q.tag;
+            diagramActiveBadge.textContent = q.tag;
+
+            const pct = ((currentIndex + 1) / quizData.length) * 100;
+            progressBar.style.width = `${pct}%`;
+
+            // Toggle Media Section (SVG vs Image vs None)
+            if (q.mediaType === "svg") {
+                mediaSection.classList.remove("hidden");
+                svgWrapper.classList.remove("hidden");
+                imgWrapper.classList.add("hidden");
+                mediaTitle.textContent = q.mediaTitle || "Reference Diagram (1–11)";
+                questionSection.classList.remove("my-auto");
+                highlightDiagramBadge(q.labelNum);
+            } else if (q.mediaType === "image") {
+                mediaSection.classList.remove("hidden");
+                svgWrapper.classList.add("hidden");
+                imgWrapper.classList.remove("hidden");
+                mediaTitle.textContent = q.mediaTitle || "Ultrasound Image";
+                questionSection.classList.remove("my-auto");
+                placeholderTitle.textContent = q.mediaTitle || "Ultrasound Image";
+                placeholderFilename.textContent = q.imageSrc;
+                slideImage.src = q.imageSrc;
+            } else {
+                mediaSection.classList.add("hidden");
+                questionSection.classList.add("my-auto");
+            }
+
+            questionText.textContent = q.question;
+
+            optionsContainer.innerHTML = "";
+            const isLocked = state.status !== "unanswered";
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.disabled = isLocked;
+                btn.className = getOptionClassName(idx, state, q.correct);
+                btn.innerHTML = `
+                    <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 border ${getLetterBadgeClass(idx, state, q.correct)}">
+                        ${LETTERS[idx]}
+                    </span>
+                    <span class="flex-1 text-left font-medium text-[11px] sm:text-sm leading-tight">${optText}</span>
+                    <span class="shrink-0 font-extrabold text-sm">${getOptionIcon(idx, state, q.correct)}</span>
+                `;
+                btn.addEventListener("click", () => handleSelectOption(idx));
+                optionsContainer.appendChild(btn);
+            });
+
+            updateFeedbackBanner(state, q);
+
+            prevBtn.disabled = currentIndex === 0;
+            nextBtnText.textContent = currentIndex === quizData.length - 1 ? "Finish" : "Next";
+
+            startQuestionTimer();
+        }
+
+        function handleSelectOption(selectedIdx) {
+            const state = userStates[currentIndex];
+            if (state.status !== "unanswered") return;
+
+            clearAllTimers();
+            const q = quizData[currentIndex];
+            state.selected = selectedIdx;
+
+            if (selectedIdx === q.correct) {
+                state.status = "correct";
+                state.revealed = true;
+                renderQuestion();
+            } else {
+                state.status = "wrong";
+                state.revealed = false;
+                renderQuestion();
+
+                let countdown = 4;
+                feedbackBanner.classList.remove("hidden");
+                feedbackBanner.className = "mt-2 p-1.5 sm:p-2 rounded-lg text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 text-center bg-rose-50 border border-rose-200 text-rose-800";
+                feedbackBanner.innerHTML = `Wrong! Showing correct answer in <span id="reveal-sec" class="bg-rose-600 text-white px-1.5 py-0.5 rounded tabular-nums">${countdown}</span>s...`;
+
+                const targetQuestionIndex = currentIndex;
+                revealInterval = setInterval(() => {
+                    countdown--;
+                    const secEl = document.getElementById("reveal-sec");
+                    if (secEl) secEl.textContent = countdown;
+
+                    if (countdown <= 0) {
+                        clearInterval(revealInterval);
+                        revealInterval = null;
+                        userStates[targetQuestionIndex].revealed = true;
+                        if (currentIndex === targetQuestionIndex && !quizScreen.classList.contains("hidden")) {
+                            renderQuestion();
+                        }
+                    }
+                }, 1000);
+            }
+        }
+
+        function showResults() {
+            clearAllTimers();
+            if (stickyTopBar) stickyTopBar.classList.add("hidden");
+            if (bottomNav) bottomNav.classList.add("hidden");
+            quizScreen.classList.add("hidden");
+            resultsScreen.classList.remove("hidden");
+
+            let correctCount = 0;
+            let wrongCount = 0;
+            let unansweredCount = 0;
+
+            quizData.forEach((q, idx) => {
+                const st = userStates[idx];
+                if (st.status === "correct") correctCount++;
+                else if (st.status === "wrong") wrongCount++;
+                else unansweredCount++;
+            });
+
+            const total = quizData.length;
+            const percent = Math.round((correctCount / total) * 100);
+
+            document.getElementById("final-score").textContent = `${correctCount}/${total}`;
+            document.getElementById("final-percent").textContent = `${percent}%`;
+            document.getElementById("stat-correct").textContent = correctCount;
+            document.getElementById("stat-wrong").textContent = wrongCount;
+            document.getElementById("stat-unanswered").textContent = unansweredCount;
+        }
+
+        prevBtn.addEventListener("click", () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        });
+
+        nextBtn.addEventListener("click", () => {
+            if (userStates[currentIndex].status === "wrong") {
+                userStates[currentIndex].revealed = true;
+            }
+            if (currentIndex < quizData.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        restartBtn.addEventListener("click", () => {
+            initQuizState();
+            if (stickyTopBar) stickyTopBar.classList.remove("hidden");
+            if (bottomNav) bottomNav.classList.remove("hidden");
+            resultsScreen.classList.add("hidden");
+            quizScreen.classList.remove("hidden");
+            renderQuestion();
+        });
+
+        initQuizState();
+        renderQuestion();
+    </script>
+</body>
+</html>
